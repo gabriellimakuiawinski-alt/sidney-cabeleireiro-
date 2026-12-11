@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidney Cabeleireiros</title>
+<meta name="claude:search" content="Site de salão de cabeleireiro com cardápio de serviços e preços, foto que segue o mouse na lista de preços, galeria que corre para o lado e botão para agendar horário. Visual editorial escuro com letras serifadas de alto contraste, dourado e vinho, e animações ao rolar a página. Parecido com o site de uma barbearia ou salão de beleza de luxo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0d0e;--bg2:#171315;--ink:#f1ebe3;--mute:#9d938b;--gold:#c6a061;--gold2:#e4c891;--wine:#7a1c2e;--wine2:#941f37;--line:rgba(198,160,97,.22);--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.02em}
+em{font-style:normal;color:var(--gold2)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.b{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 28px;border:1px solid var(--gold);color:var(--gold2);font:600 15px "Schibsted Grotesk",sans-serif;text-decoration:none;overflow:hidden;isolation:isolate;cursor:pointer;background:none}
+.b::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease);z-index:-1}
+.b:hover::before{transform:scaleX(1);transform-origin:left}.b:hover{color:#151012}
+.b i{font-style:normal;transition:transform .45s var(--ease)}.b:hover i{transform:translateX(5px)}
+.b.fill{background:var(--gold);color:#151012}.b.fill::before{background:var(--ink)}
+.u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}.u:hover{background-size:100% 1px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.up{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.up.in{opacity:1;transform:none}
+.rv{overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease)}.rv img{transform:scale(1.25);transition:transform 1.6s var(--ease),filter .7s}.rv.in{clip-path:inset(0)}.rv.in img{transform:scale(1)}
+.no-js .up{opacity:1;transform:none}.no-js .rv{clip-path:none}.no-js .rv img{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up{opacity:1;transform:none}.rv{clip-path:none}.rv img{transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="no-js">
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:transform .5s var(--ease),background .4s}
+.top.solid{background:rgba(15,13,14,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top.hide{transform:translateY(-100%)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{font:400 26px Gloock,serif;text-decoration:none;color:var(--gold2);white-space:nowrap}
+.top nav{display:flex;gap:30px;margin-left:auto;font-size:14px;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.top .b{min-height:44px;padding:0 20px;font-size:14px}
+@media(max-width:820px){.top nav{display:none}.top .b{margin-left:auto}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Sidney</a>
+    <nav><a class="u" href="#atendimento">Atendimento</a><a class="u" href="#precos">Serviços e preços</a><a class="u" href="#galeria">Galeria</a><a class="u" href="#agendar">Agendar</a></nav>
+    <a class="b fill" href="https://sidneyagenda.netlify.app/" target="_blank" rel="noopener">Agendar <i>→</i></a>
+  </div>
+</header>
+
+<style>
+.hero{padding:120px 0 0;position:relative}
+.kick{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:18px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,27vw,380px);gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(18px,3vw,36px)}
+.hg .tall{margin:0;height:clamp(380px,44vw,600px)}.hg .tall .rv{height:100%}.hg .tall img{width:100%;height:100%;object-fit:cover}
+.word{font-size:clamp(84px,17.5vw,270px);line-height:.95;letter-spacing:-.03em;color:var(--ink);display:flex;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+.word span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.loaded .word span{transform:none}
+.sub{display:grid;gap:22px;margin-top:6px}
+.sub h2{font-size:clamp(34px,4.4vw,64px);color:var(--gold2)}
+.sub p{margin:0 0 20px;color:var(--mute);font-size:17px;max-width:44ch}
+.sub .acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.strip{display:grid;grid-template-columns:1fr .8fr 1.1fr;gap:clamp(10px,1.4vw,18px);margin-top:clamp(60px,9vw,130px);align-items:end}
+.strip figure{margin:0;position:relative}
+.strip .rv{height:100%}
+.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.strip figure:hover img{filter:none}@media(hover:none){.strip img{filter:none}}
+.strip figure:nth-child(1){height:clamp(300px,36vw,500px)}
+.strip figure:nth-child(2){height:clamp(220px,26vw,380px)}
+.strip figure:nth-child(3){height:clamp(260px,31vw,440px)}
+
+.strip figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-top:10px}
+.strip figcaption b{font:400 16px Gloock,serif;color:var(--ink)}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.hg .tall{height:auto}.hg .tall .rv{aspect-ratio:4/5}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip figure:nth-child(n){height:auto}.strip .rv{aspect-ratio:3/4}.strip figcaption span{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="kick up"><span>Salão de cabeleireiro</span><span>Feminino, masculino e infantil</span><span>Atendimento com hora marcada</span></div>
+    <div class="hg">
+      <div>
+        <h1 class="word" aria-label="Sidney"><span>S</span><span>i</span><span>d</span><span>n</span><span>e</span><span>y</span></h1>
+        <div class="sub">
+          <h2 class="up">cabeleireiros</h2>
+          <div class="up">
+            <p>Corte, barba, escova e coloração. Os preços de todos os serviços estão nesta página, e o horário você escolhe na agenda online.</p>
+            <div class="acts"><a class="b fill" href="https://sidneyagenda.netlify.app/" target="_blank" rel="noopener">Agendar horário <i>→</i></a><a class="u" href="#precos">Ver serviços e preços</a></div>
+          </div>
+        </div>
+      </div>
+      <figure class="tall"><div class="rv"><img src="img/corte-escova.jpg" alt="Cabelo longo com escova e ondas nas pontas"></div></figure>
+    </div>
+    <div class="strip" id="strip">
+      <figure data-speed=".05"><div class="rv"><img src="img/corte-luzes-masculino.jpg" alt="Corte masculino com luzes no topo"></div><figcaption><b>Luzes masculino</b><span>R$ 85</span></figcaption></figure>
+      <figure data-speed=".02"><div class="rv"><img src="img/franja.jpg" alt="Mulher com franja e cabelo médio"></div><figcaption><b>Franja</b><span>R$ 20</span></figcaption></figure>
+      <figure data-speed=".035"><div class="rv"><img src="img/corte-barba.jpg" alt="Homem com corte e barba feita"></div><figcaption><b>Corte + barba</b><span>R$ 65</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{margin-top:clamp(70px,9vw,120px);background:var(--wine);overflow:hidden;padding:22px 0;border-block:1px solid var(--wine2)}
+.mq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:400 clamp(30px,4vw,54px)/1 Gloock,serif;white-space:nowrap;padding-right:.6em;color:#f6e7e3}
+.mq span b{font-weight:400;color:var(--gold2);padding-left:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.sec{padding:clamp(80px,10vw,150px) 0}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.hd h2{font-size:clamp(46px,7vw,104px)}
+.hd p{margin:0;color:var(--mute);max-width:44ch;justify-self:end}
+.cats{border-top:1px solid var(--line)}
+.cr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px 40px;align-items:center;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none;position:relative}
+.cr h3{font-size:clamp(42px,6.2vw,92px);transition:transform .6s var(--ease),color .4s}
+.cr:hover h3{transform:translateX(18px);color:var(--gold2);}
+.cr p{margin:0;color:var(--mute)}
+.cr .r{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.cr .r b{display:block;font:400 24px Gloock,serif;color:var(--ink)}
+.cr .mi{display:none}
+@media(max-width:820px){.hd{grid-template-columns:minmax(0,1fr)}.hd p{justify-self:start}.cr{grid-template-columns:minmax(0,1fr) 92px}.cr p{grid-column:1}.cr .r{grid-column:1;text-align:left}.cr .mi{display:block;grid-column:2;grid-row:1/4;width:92px;height:120px;object-fit:cover}}
+</style>
+<section class="sec" id="atendimento">
+  <div class="wrap">
+    <div class="hd"><h2 class="up">Atendimento</h2><p class="up">O salão corta cabelo de mulher, de homem e de criança. Escolha um grupo para ver só os serviços dele.</p></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<style>
+.menu{background:var(--bg2);border-top:1px solid var(--line)}
+.tabs{position:relative;display:flex;gap:30px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{flex:none;font:500 15px "Schibsted Grotesk",sans-serif;color:var(--mute);background:none;border:0;padding:14px 0;cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.bar{position:absolute;bottom:-1px;height:2px;background:var(--gold);transition:left .5s var(--ease),width .5s var(--ease)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:10px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.row:hover::after,.row.open::after{transform:scaleX(1)}
+.row .n{font:400 clamp(24px,2.8vw,38px)/1.1 Gloock,serif;transition:transform .5s var(--ease),color .3s;cursor:pointer;background:none;border:0;color:inherit;text-align:left;padding:0}
+.row:hover .n,.row.open .n{transform:translateX(12px);color:var(--gold2);}
+.row .k{font-size:13px;color:var(--mute)}
+.row .t{font-size:14px;color:var(--mute);white-space:nowrap}
+.row .p{font:400 clamp(22px,2.4vw,32px) Gloock,serif;white-space:nowrap;text-align:right;min-width:4.2ch}
+.row .go{font-size:13px;font-weight:600;color:var(--gold2);text-decoration:none;opacity:0;transform:translateX(-8px);transition:.4s var(--ease)}
+.row:hover .go{opacity:1;transform:none}
+.ex{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ex>div{overflow:hidden;display:flex;gap:18px;align-items:end}
+.row.open .ex{grid-template-rows:1fr}
+.ex img{width:min(260px,55%);aspect-ratio:4/5;object-fit:cover;margin-top:14px}
+.ex .ph{width:min(260px,55%);aspect-ratio:4/5;margin-top:14px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:16px;font:22px Gloock,serif;color:var(--gold2)}
+.ex .b{min-height:46px;padding:0 18px;font-size:14px}
+.cur{position:fixed;left:0;top:0;width:250px;height:320px;pointer-events:none;z-index:40;overflow:hidden;opacity:0;transition:opacity .35s}
+.cur.on{opacity:1}.cur>*{transform:scale(1.25);transition:transform .7s var(--ease)}.cur.on>*{transform:none}
+.cur img{width:100%;height:100%;object-fit:cover}
+.cur .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:var(--wine);font:26px/1.1 Gloock,serif;color:#fff}
+.cur.none .ph{display:grid}
+.note{margin-top:28px;font-size:13px;color:var(--mute)}
+@media(hover:hover) and (min-width:861px){.ex{display:none}}
+@media(hover:none),(max-width:860px){.row .go{display:none}.cur{display:none}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) auto auto auto}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.row .k{display:none}.row .t{grid-column:1;grid-row:2}.row .p{grid-row:1/3;align-self:center}}
+</style>
+<section class="sec menu" id="precos">
+  <div class="wrap">
+    <div class="hd"><h2 class="up">Serviços e <em>preços</em></h2><p class="up">Passe o mouse sobre um serviço para ver a foto. No celular, toque no nome. O tempo é quanto o atendimento leva.</p></div>
+    <div class="tabs up" role="tablist" id="tabs"><span class="bar" id="bar"></span></div>
+    <div id="list"></div>
+    <p class="note">Valores da agenda do salão. Podem mudar sem aviso.</p>
+  </div>
+</section>
+<div class="cur" id="cur" aria-hidden="true"><img id="curimg" alt=""><div class="ph" id="curph"></div></div>
+
+<style>
+.gal{overflow:hidden}
+.gtop{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.gtop h2{font-size:clamp(46px,7vw,104px)}
+.arw{display:flex;gap:10px}
+.arw button{width:54px;height:54px;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.arw button:hover{background:var(--gold);color:#151012}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,4vw,48px) 20px;scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track figure{flex:0 0 clamp(230px,24vw,340px);margin:0;scroll-snap-align:start}
+.track .ph{aspect-ratio:3/4;overflow:hidden}
+.track img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s,transform 1s var(--ease);pointer-events:none}
+.track figure:hover img{filter:none;transform:scale(1.05)}
+.track figcaption{display:flex;justify-content:space-between;padding-top:12px;font-size:14px;color:var(--mute)}
+.track figcaption b{font:400 19px Gloock,serif;color:var(--ink)}
+@media(hover:none){.track img{filter:none}}
+</style>
+<section class="sec gal" id="galeria">
+  <div class="wrap gtop"><h2 class="up">Galeria</h2><div class="arw"><button id="prev" aria-label="Fotos anteriores">←</button><button id="next" aria-label="Próximas fotos">→</button></div></div>
+  <div class="track" id="track"></div>
+</section>
+
+<style>
+.book{background:var(--gold);color:#17110f;padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:end}
+.book h2{font-size:clamp(54px,8.5vw,128px)}
+.book h2 em{color:var(--wine)}
+.book p{font-size:18px;max-width:40ch;margin:22px 0 32px}
+.book .b{border-color:#17110f;color:#f1ebe3;background:#17110f}.book .b::before{background:var(--wine)}.book .b:hover{color:#fff}
+.book ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(23,17,15,.3)}
+.book li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid rgba(23,17,15,.3)}
+.book li b{font:400 24px Gloock,serif;color:var(--wine)}
+@media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}.book li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="book" id="agendar">
+  <div class="wrap">
+    <div>
+      <h2 class="up">Reserve seu <em>horário</em></h2>
+      <p class="up">A agenda online mostra os horários livres do salão. Você marca por lá, sem precisar ligar.</p>
+      <a class="b up" href="https://sidneyagenda.netlify.app/" target="_blank" rel="noopener">Abrir a agenda <i>→</i></a>
+    </div>
+    <ol class="up">
+      <li><b>Serviço</b>Escolha o que vai fazer. Preço e tempo aparecem na hora.</li>
+      <li><b>Horário</b>Veja os dias livres e marque o seu.</li>
+      <li><b>No salão</b>Chegue no horário marcado.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.foot{padding:70px 0 36px}
+.foot .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px 48px;align-items:center}
+.foot img{width:120px}
+.foot h3{font:400 clamp(40px,5vw,64px) Gloock,serif;color:var(--gold2)}
+.foot p{margin:8px 0 0;color:var(--mute)}
+.foot nav{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute)}
+.foot .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:#776d66}
+@media(max-width:720px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="Logo Sidney Cabeleireiros" loading="lazy">
+    <div><h3>Sidney cabeleireiros</h3><p>Cortes femininos, masculinos e infantis, barba, escova e coloração.</p></div>
+    <nav><a class="u" href="#precos">Serviços e preços</a><a class="u" href="#galeria">Galeria</a><a class="u" href="https://sidneyagenda.netlify.app/" target="_blank" rel="noopener">Agenda online</a></nav>
+    <div class="c">Sidney Cabeleireiros · Agendamentos em sidneyagenda.netlify.app</div>
+  </div>
+</footer>
+
+<script>
+{
+const AG='https://sidneyagenda.netlify.app/';
+const S=[
+ ['masc','Corte masculino',40,'30 min','corte-masculino'],
+ ['masc','Corte + barba',65,'1h','corte-barba'],
+ ['masc','Barba',35,'30 min','barba'],
+ ['masc','Pezinho',20,'30 min','pezinho'],
+ ['masc','Sobrancelha',10,'30 min','sombrancelha'],
+ ['masc','Corte + alisante masculino',85,'1h','corte-alisante-masculino'],
+ ['masc','Corte + luzes masculino',85,'1h','corte-luzes-masculino'],
+ ['masc','Corte masculino + tintura',90,'1h30','corte-masculino-tintura'],
+ ['fem','Corte feminino',60,'1h','corte-feminino'],
+ ['fem','Corte feminino curtinho',45,'30 min','corte-feminino-curtinho'],
+ ['fem','Franja',20,'30 min','franja'],
+ ['fem','Corte + escova',100,'1h30','corte-escova'],
+ ['fem','Corte + tintura + escova',180,'4h',''],
+ ['cor','Escova curta',50,'1h','escova-curta'],
+ ['cor','Escova média',60,'1h','escova-media'],
+ ['cor','Escova longa',70,'1h','escova-longa'],
+ ['cor','Aplicação de tinta',60,'1h30','aplicacao-tinta'],
+ ['inf','Corte infantil',40,'30 min','corte-infantil'],
+ ['inf','Pai e filho',80,'1h','pai-e-filho']
+];
+const C={masc:['Masculino','Corte, barba, pezinho, sobrancelha, alisante, luzes e tintura.','corte-luzes-masculino'],fem:['Feminino','Corte, franja, escova e corte com tintura.','corte-feminino-curtinho'],cor:['Escova e cor','Escova curta, média e longa, e aplicação de tinta.','escova-longa'],inf:['Infantil','Corte infantil, e pai e filho no mesmo horário.','pai-e-filho']};
+const $=id=>document.getElementById(id);
+const img=f=>'img/'+f+'.jpg';
+document.body.classList.remove('no-js');
+
+/* faixa que corre */
+const words=['Corte','Barba','Escova','Coloração','Franja','Luzes','Pezinho','Infantil'];
+const line=words.map(w=>`<span>${w}<b>·</b></span>`).join('');$('mq').innerHTML=line+line;
+
+/* atendimento */
+$('cats').innerHTML=Object.keys(C).map(k=>{const v=S.filter(s=>s[0]===k).map(s=>s[2]);const lo=Math.min(...v),hi=Math.max(...v);
+ return `<a class="cr up" href="#precos" data-k="${k}" data-img="${C[k][2]}"><h3>${C[k][0]}</h3><p>${C[k][1]}</p><div class="r"><b>${v.length} serviços</b>de R$ ${lo} a R$ ${hi}</div><img class="mi" src="${img(C[k][2])}" alt="" loading="lazy"></a>`}).join('');
+
+/* cardápio */
+const T={all:'Todos',masc:'Masculino',fem:'Feminino',cor:'Escova e cor',inf:'Infantil'};
+let cur='all';
+$('tabs').insertAdjacentHTML('beforeend',Object.keys(T).map(k=>`<button role="tab" data-k="${k}">${T[k]}</button>`).join(''));
+function bar(){const b=$('tabs').querySelector('[aria-selected=true]');if(b){$('bar').style.left=b.offsetLeft+'px';$('bar').style.width=b.offsetWidth+'px'}}
+function render(){
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cur));bar();
+ $('list').innerHTML=S.map((s,i)=>cur!=='all'&&s[0]!==cur?'':`<div class="row" data-i="${i}"><button class="n" aria-expanded="false">${s[1]}</button><span class="k">${T[s[0]]}</span><span class="t">${s[3]}</span><span class="p">R$ ${s[2]}</span><a class="go" href="${AG}" target="_blank" rel="noopener">Agendar →</a><div class="ex"><div>${s[4]?`<img src="${img(s[4])}" alt="${s[1]}" loading="lazy">`:`<div class="ph">${s[1]}</div>`}<a class="b" href="${AG}" target="_blank" rel="noopener">Agendar <i>→</i></a></div></div></div>`).join('');
+ [...$('list').children].forEach((r,j)=>{r.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,delay:j*35,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})});
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;render()}});
+$('list').addEventListener('click',e=>{const n=e.target.closest('.n');if(!n)return;const r=n.parentElement,o=!r.classList.contains('open');$('list').querySelectorAll('.open').forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});if(o){r.classList.add('open');n.setAttribute('aria-expanded',true)}});
+document.querySelectorAll('.cats').forEach(c=>c.addEventListener('click',e=>{const a=e.target.closest('.cr');if(a){cur=a.dataset.k;render()}}));
+addEventListener('resize',bar);
+
+/* foto que segue o mouse */
+const cu=$('cur'),ci=$('curimg'),cp=$('curph');let mx=0,my=0,x=0,y=0,live=false;
+const fine=matchMedia('(hover:hover) and (min-width:861px)');
+function setCur(f,name){cu.classList.toggle('none',!f);if(f)ci.src=img(f);cp.textContent=name||'';cu.classList.add('on');if(!live){live=true;x=mx;y=my;requestAnimationFrame(loop)}}
+function loop(){x+=(mx-x)*.14;y+=(my-y)*.14;cu.style.transform=`translate(${x+28}px,${y-160}px) rotate(${(mx-x)*.04}deg)`;if(cu.classList.contains('on')||Math.abs(mx-x)>1)requestAnimationFrame(loop);else live=false}
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseover',e=>{if(!fine.matches)return;const r=e.target.closest('.row');const c=e.target.closest('.cr');
+ if(r){const s=S[r.dataset.i];setCur(s[4],s[1])}else if(c){setCur(c.dataset.img,'')}else cu.classList.remove('on')});
+
+/* galeria */
+$('track').innerHTML=S.filter(s=>s[4]).map(s=>`<figure><div class="ph"><img src="${img(s[4])}" alt="${s[1]}" loading="lazy"></div><figcaption><b>${s[1]}</b><span>R$ ${s[2]}</span></figcaption></figure>`).join('');
+const tr=$('track');const step=d=>tr.scrollBy({left:d*(tr.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let dx=null,sl=0;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dx!==null)tr.scrollLeft=sl-(e.clientX-dx)});
+addEventListener('pointerup',()=>{dx=null;tr.classList.remove('drag')});
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll(':scope>.rv').forEach(r=>r.classList.add('in'));io.unobserve(t)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const watch=()=>document.querySelectorAll('.up:not(.in),.rv:not(.in)').forEach(el=>io.observe(el.classList.contains('rv')?el.parentElement:el));
+watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.hero .rv').forEach((el,i)=>el.style.transitionDelay=(.35+i*.12)+'s');
+
+/* topo e parallax */
+const top=$('top'),figs=[...document.querySelectorAll('[data-speed]')],calm=matchMedia('(prefers-reduced-motion:reduce)');let last=0,tick=false;
+function onScroll(){const y=scrollY;top.classList.toggle('solid',y>40);top.classList.toggle('hide',y>last&&y>400);last=y;
+ if(!calm.matches&&innerWidth>820)figs.forEach(f=>{f.style.transform=`translateY(${-y*f.dataset.speed}px)`});tick=false}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+render();
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+document.querySelectorAll('.word span').forEach((s,i)=>s.style.transitionDelay=(.08*i)+'s');
+}
+</script>
+</body>
+</html>
