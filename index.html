@@ -216,7 +216,29 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
 .it .th{width:64px;height:64px;border-radius:2px;overflow:hidden;background:var(--areia)}
 .it .th img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--out)}
 .it .th.none{display:grid;place-items:center;font:italic 300 26px Newsreader,serif;color:var(--tinta)}
-.it .nm{font:400 clamp(20px,1.9vw,24px)/1.15 Newsreader,serif}
+.it .nm{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer;font:400 clamp(20px,1.9vw,24px)/1.15 Newsreader,serif}
+.it .nm .chev{display:inline-block;width:14px;height:14px;margin-left:8px;vertical-align:2px;color:var(--latao);transition:transform 260ms var(--out)}
+.it.open .nm .chev{transform:rotate(180deg)}
+@media (hover:hover) and (pointer:fine){.it .nm:hover{color:var(--floresta)}}
+.ex{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows 380ms var(--io)}
+.ex>div{overflow:hidden}
+.it.open .ex{grid-template-rows:1fr}
+.exin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:16px 0 6px;opacity:0;transform:translateY(-6px);transition:opacity 260ms ease,transform 300ms var(--out)}
+.it.open .exin{opacity:1;transform:none;transition-delay:80ms}
+.exin .big{width:150px;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:var(--areia)}
+.exin .big img{width:100%;height:100%;object-fit:cover}
+.exin p{margin:0;max-width:52ch}
+.exin dl{display:flex;flex-wrap:wrap;gap:10px 36px;margin:16px 0 10px}
+.exin dt{font-size:13px;color:var(--cinza)}
+.exin dd{margin:2px 0 0;font:400 22px Newsreader,serif}
+.exin dd.est{color:var(--floresta)}
+.exin .nt{font-size:13px;color:var(--cinza)}
+.exin .add{margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--tinta);background:none;font:600 14px "Public Sans",sans-serif;cursor:pointer;transition:transform 160ms var(--out),background-color 200ms ease,color 200ms ease}
+.exin .add:active{transform:scale(.97)}
+.it.on .exin .add{background:var(--tinta);color:var(--linho)}
+@media (hover:hover) and (pointer:fine){.exin .add:hover{background:var(--tinta);color:var(--linho)}}
+@media(max-width:560px){.exin{grid-template-columns:minmax(0,1fr)}.exin .big{width:100%;aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.ex,.exin{transition:none}}
 .it .du{display:block;font:400 14px "Public Sans",sans-serif;color:var(--cinza);margin-top:3px}
 .it .pr{font:300 26px Newsreader,serif;text-align:right;white-space:nowrap}
 .tg{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--out),background-color 200ms ease,border-color 200ms ease}
@@ -244,7 +266,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}
   <div class="wrap grid">
     <aside class="side">
       <h2 id="h-menu" class="up">Serviços <em>e preços</em></h2>
-      <p class="up">Toque no + de cada serviço que você quer fazer. O site soma o preço e o tempo para você.</p>
+      <p class="up">Clique no nome de um serviço para ver o que ele inclui e quanto tempo leva. No + você adiciona ao seu horário, e o site soma o preço e o tempo.</p>
       <div class="filt up" id="filt" role="group" aria-label="Filtrar serviços"></div>
       <div class="sum up" aria-live="polite">
         <h3>Seu horário</h3>
@@ -364,6 +386,27 @@ const S=[
  ['inf','Corte infantil',40,30,'corte-infantil'],
  ['inf','Pai e filho',80,60,'pai-e-filho']
 ];
+const INFO={
+'Corte feminino':['Conversa sobre o comprimento e o formato que você quer, lavagem, corte e finalização com secador.','40 a 60 min'],
+'Corte feminino curtinho':['Corte curto feito na tesoura e, quando precisa, na máquina na nuca e nas laterais. Termina com uma finalização rápida.','30 a 45 min'],
+'Franja':['Corte só da franja, seja para criar uma nova ou para deixar a que você já tem no tamanho certo.','15 a 20 min'],
+'Corte + escova':['Corte feminino seguido de escova, para deixar o cabelo liso ou com movimento nas pontas.','1h10 a 1h30'],
+'Corte + tintura + escova':['Aplicação da cor, tempo de pausa para a tinta agir, lavagem, corte e escova no final. É o serviço mais longo da lista.','2h30 a 3h30'],
+'Corte masculino':['Corte na máquina e na tesoura, com degradê se você quiser, e acabamento no contorno.','30 a 40 min'],
+'Corte + barba':['Corte masculino e barba no mesmo horário. A barba é aparada, ganha contorno e fica no tamanho que você pedir.','45 a 60 min'],
+'Barba':['Barba aparada na máquina ou na navalha, com contorno no rosto e no pescoço.','20 a 30 min'],
+'Pezinho':['Acerto só do contorno da nuca e das costeletas, para manter o corte arrumado entre uma visita e outra.','10 a 15 min'],
+'Sobrancelha':['Limpeza e acerto do formato da sobrancelha, tirando os fios que saem do desenho.','10 a 15 min'],
+'Corte + alisante masculino':['Aplicação de produto alisante para baixar o volume e o frizz, seguida do corte.','50 a 70 min'],
+'Corte + luzes masculino':['Mechas clareadas para criar as luzes, normalmente no topo, e corte para combinar com elas.','1h a 1h20'],
+'Corte masculino + tintura':['Tintura para cobrir fios brancos ou mudar o tom, tempo de pausa, lavagem e corte.','1h a 1h30'],
+'Escova curta':['Lavagem e escova em cabelo curto.','30 a 40 min'],
+'Escova média':['Lavagem e escova em cabelo de comprimento médio, mais ou menos na altura dos ombros.','40 a 50 min'],
+'Escova longa':['Lavagem e escova em cabelo longo, que pede mais tempo de secador.','50 a 60 min'],
+'Aplicação de tinta':['Aplicação da tinta na raiz ou no cabelo todo, tempo de pausa para a cor fixar e lavagem no final.','1h a 1h30'],
+'Corte infantil':['Corte para criança, na máquina ou na tesoura, do jeito que a família preferir.','20 a 30 min'],
+'Pai e filho':['Corte masculino para o pai e corte infantil para o filho, um depois do outro, no mesmo agendamento.','50 a 60 min']
+};
 const CAT={all:'Todos',fem:'Feminino',masc:'Masculino',cor:'Escova e cor',inf:'Infantil'};
 const $=id=>document.getElementById(id);
 const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:0});
@@ -379,13 +422,13 @@ $('slices').innerHTML=Q.map(([k,t,d,f])=>{const v=S.filter(s=>s[0]===k).map(s=>s
  return `<a class="sl up" href="#servicos" data-k="${k}">${img(f)}<div class="tx"><h3>${t}</h3><p>${d}</p><p class="meta num">${v.length} serviços, a partir de ${money(Math.min(...v))}</p><span class="go">Ver serviços ${arrow}</span></div></a>`}).join('');
 
 /* cardápio */
-let cat='all';const sel=new Set();
+let cat='all',open=-1;const sel=new Set();
 try{(JSON.parse(localStorage.getItem('sidney-horario'))||[]).forEach(n=>{const i=S.findIndex(s=>s[1]===n);if(i>-1)sel.add(i)})}catch(e){}
 $('filt').innerHTML=Object.keys(CAT).map(k=>`<button type="button" data-k="${k}">${CAT[k]}<span class="num">${k==='all'?S.length:S.filter(s=>s[0]===k).length}</span></button>`).join('');
 function list(){
  $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat));
  const keys=cat==='all'?['fem','masc','cor','inf']:[cat];
- $('list').innerHTML=keys.map(k=>`<h3 class="cat">${CAT[k]}</h3>`+S.map((s,i)=>s[0]!==k?'':`<div class="it${sel.has(i)?' on':''}" data-i="${i}"><div class="th${s[4]?'':' none'}">${s[4]?img(s[4]):'S'}</div><div class="nm">${s[1]}<span class="du num">${hm(s[3])}</span></div><div class="pr num">${money(s[2])}</div><button class="tg" type="button" aria-pressed="${sel.has(i)}" aria-label="${sel.has(i)?'Remover':'Adicionar'} ${s[1]}">${icons}</button></div>`).join('')).join('');
+ $('list').innerHTML=keys.map(k=>`<h3 class="cat">${CAT[k]}</h3>`+S.map((s,i)=>s[0]!==k?'':`<div class="it${sel.has(i)?' on':''}${open===i?' open':''}" data-i="${i}"><div class="th${s[4]?'':' none'}">${s[4]?img(s[4]):'S'}</div><button class="nm" type="button" aria-expanded="${open===i}" aria-controls="ex-${i}">${s[1]}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="du num">${hm(s[3])} na agenda</span></button><div class="pr num">${money(s[2])}</div><button class="tg" type="button" aria-pressed="${sel.has(i)}" aria-label="${sel.has(i)?'Remover':'Adicionar'} ${s[1]}">${icons}</button><div class="ex" id="ex-${i}" role="region" aria-label="Detalhes de ${s[1]}"><div><div class="exin">${s[4]?`<div class="big">${img(s[4])}</div>`:''}<div><p>${INFO[s[1]][0]}</p><dl><div><dt>Na agenda</dt><dd class="num">${hm(s[3])}</dd></div><div><dt>Tempo médio estimado</dt><dd class="est num">${INFO[s[1]][1]}</dd></div><div><dt>Preço</dt><dd class="num">${money(s[2])}</dd></div></dl><p class="nt">Estimativa não oficial. O tempo real varia com o cabelo de cada pessoa.</p><button class="add" type="button">${sel.has(i)?'Tirar do meu horário':'Adicionar ao meu horário'}</button></div></div></div></div></div>`).join('')).join('');
  [...$('list').querySelectorAll('.it')].forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(j,10)*35,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
 }
 function sum(){
@@ -399,8 +442,15 @@ function sum(){
  try{localStorage.setItem('sidney-horario',JSON.stringify(L.map(s=>s[1])))}catch(e){}
 }
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;list()}});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const it=b.closest('.it'),i=+it.dataset.i;
- sel.has(i)?sel.delete(i):sel.add(i);const on=sel.has(i);it.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remover ':'Adicionar ')+S[i][1]);sum()});
+$('list').addEventListener('click',e=>{
+ const n=e.target.closest('.nm');
+ if(n){const it=n.closest('.it'),i=+it.dataset.i,was=it.classList.contains('open');
+  $('list').querySelectorAll('.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.nm').setAttribute('aria-expanded','false')});
+  if(!was){it.classList.add('open');n.setAttribute('aria-expanded','true');open=i}else open=-1;return}
+ const b=e.target.closest('.tg,.add');if(!b)return;const it=b.closest('.it'),i=+it.dataset.i;
+ sel.has(i)?sel.delete(i):sel.add(i);const on=sel.has(i);it.classList.toggle('on',on);
+ const t=it.querySelector('.tg');t.setAttribute('aria-pressed',on);t.setAttribute('aria-label',(on?'Remover ':'Adicionar ')+S[i][1]);
+ it.querySelector('.add').textContent=on?'Tirar do meu horário':'Adicionar ao meu horário';sum()});
 $('clr').addEventListener('click',()=>{sel.clear();list();sum()});
 $('slices').addEventListener('click',e=>{const a=e.target.closest('.sl');if(a){cat=a.dataset.k;list()}});
 
